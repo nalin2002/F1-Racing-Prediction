@@ -40,7 +40,6 @@ def clean_fastf1_laps(laps: pd.DataFrame) -> pd.DataFrame:
         return laps
     out = laps.copy()
 
-    # Keep race-pace rows useful for strategy learning.
     out = out[out["IsAccurate"].fillna(False)]
     out["LapTimeSec"] = _to_seconds(out["LapTime"])
     out["Sector1TimeSec"] = _to_seconds(out["Sector1Time"])

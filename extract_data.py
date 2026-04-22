@@ -151,7 +151,6 @@ def run_extraction() -> None:
     laps = extract_fastf1_laps()
     extract_openf1_enrichment(laps)
     extract_ergast_backfill(laps)
-    print(f"Raw extraction complete. Files written to: {RAW_DIR}")
 
 
 if __name__ == "__main__":
