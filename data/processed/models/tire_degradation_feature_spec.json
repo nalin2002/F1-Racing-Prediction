@@ -1,0 +1,32 @@
+{
+  "task": "Tire Degradation Regression",
+  "input_features": [
+    "year",
+    "round",
+    "LapNumber",
+    "TyreLife",
+    "Stint",
+    "Compound",
+    "TrackStatus",
+    "Position",
+    "Sector1TimeSec",
+    "Sector2TimeSec",
+    "Sector3TimeSec",
+    "lap_time_rolling3",
+    "lap_time_delta",
+    "Driver",
+    "Team",
+    "event_name"
+  ],
+  "output_feature": "target_tire_deg_next_lap_delta",
+  "output_definition": "next_lap_time_sec - current_lap_time_sec within the same stint",
+  "train_years": [
+    2023,
+    2024
+  ],
+  "test_years": [
+    2025
+  ],
+  "model": "RandomForestRegressor starter model",
+  "baseline": "DummyRegressor median"
+}

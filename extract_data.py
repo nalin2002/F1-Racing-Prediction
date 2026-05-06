@@ -1,11 +1,11 @@
 from __future__ import annotations
 
-from pathlib import Path
 from typing import Dict, Iterable, List
 
 import fastf1
 import pandas as pd
 import requests
+import time
 from tqdm import tqdm
 
 from config import ERGAST_BASE_URL, OPENF1_BASE_URL, RAW_DIR, SEASONS, SESSION_TYPE
@@ -26,12 +26,37 @@ def _ensure_dirs() -> None:
 
 
 def _safe_get_json(url: str, params: Dict | None = None) -> List[Dict]:
-    response = requests.get(url, params=params, timeout=30)
-    response.raise_for_status()
-    data = response.json()
-    if isinstance(data, dict):
-        return [data]
-    return data
+    max_retries = 5
+    backoff_seconds = 2
+
+    for attempt in range(max_retries):
+        try:
+            response = requests.get(url, params=params, timeout=30)
+
+            if response.status_code == 404:
+                # Some OpenF1 session/endpoint combinations are legitimately absent.
+                return []
+
+            if response.status_code in {429, 500, 502, 503, 504}:
+                if attempt < max_retries - 1:
+                    sleep_for = backoff_seconds * (2**attempt)
+                    time.sleep(sleep_for)
+                    continue
+                response.raise_for_status()
+
+            response.raise_for_status()
+            data = response.json()
+            if isinstance(data, dict):
+                return [data]
+            return data
+        except requests.RequestException:
+            if attempt < max_retries - 1:
+                sleep_for = backoff_seconds * (2**attempt)
+                time.sleep(sleep_for)
+                continue
+            raise
+
+    return []
 
 
 def _fetch_openf1_endpoint(endpoint: str, session_key: int) -> pd.DataFrame:

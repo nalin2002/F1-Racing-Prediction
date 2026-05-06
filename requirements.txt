@@ -2,3 +2,6 @@ fastf1
 pandas
 requests
 tqdm
+scikit-learn
+joblib
+numpy

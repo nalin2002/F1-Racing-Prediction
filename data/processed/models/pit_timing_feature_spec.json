@@ -1,0 +1,29 @@
+{
+  "task": "Pit Timing Binary Classification",
+  "input_features": [
+    "year",
+    "round",
+    "LapNumber",
+    "TyreLife",
+    "Stint",
+    "Compound",
+    "TrackStatus",
+    "Position",
+    "lap_time_rolling3",
+    "lap_time_delta",
+    "Driver",
+    "Team",
+    "event_name"
+  ],
+  "output_feature": "target_pit_next_3_laps",
+  "output_definition": "1 if the driver has an observed pit stop within the next 3 laps, else 0",
+  "train_years": [
+    2023,
+    2024
+  ],
+  "test_years": [
+    2025
+  ],
+  "model": "RandomForestClassifier starter model",
+  "baseline": "DummyClassifier most_frequent"
+}
